@@ -49,6 +49,7 @@ func TestEmotionCRUD(t *testing.T) {
 	emotionManager := NewEmotionManager(
 		testClient,
 	)
+	// Create
 	err = emotionManager.AddEmotionInfo(
 		ctx,
 		agentKey,
@@ -69,6 +70,43 @@ func TestEmotionCRUD(t *testing.T) {
 	if !isContextExists {
 		t.Fatalf(
 			"emotion context with key %s does not exists",
+			contextKey,
+		)
+	}
+	// Get
+	fetchedProfile, err := emotionManager.GetEmotionFromContext(
+		ctx,
+		contextKey,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	isEquals := fetchedProfile.InitialEmotion.Equals(
+		testProfile.InitialEmotion,
+	)
+	if !isEquals {
+		t.Fatal(
+			"the fetched profile's initial emotion is different with the fetched initial emotion",
+		)
+	}
+	// Delete
+	err = emotionManager.DeleteEmotion(
+		ctx,
+		contextKey,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	isEmotionStillExists, err := emotionManager.ContextExists(
+		ctx,
+		contextKey,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if isEmotionStillExists {
+		t.Fatalf(
+			"expected context with key %s not to exists",
 			contextKey,
 		)
 	}

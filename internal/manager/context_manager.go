@@ -6,12 +6,10 @@ import (
 	"time"
 
 	"github.com/1Vewton/EmotionServer/internal/profile"
-	"github.com/redis/go-redis/v9"
 )
 
 // ContextManager defines the manager for context
 type ContextManager struct {
-	client                  *redis.Client
 	profileManager          *AgentProfileManager
 	profileToContextManager *ProfileToContextManager
 	emotionManager          *EmotionManager
@@ -19,17 +17,11 @@ type ContextManager struct {
 
 // NewContextManager creates new context manager
 func NewContextManager(
-	client *redis.Client,
+	profileToContextManager *ProfileToContextManager,
+	emotionManager *EmotionManager,
 	profileManager *AgentProfileManager,
 ) *ContextManager {
-	profileToContextManager := NewProfileToContextManager(
-		client,
-	)
-	emotionManager := NewEmotionManager(
-		client,
-	)
 	return &ContextManager{
-		client:                  client,
 		profileManager:          profileManager,
 		profileToContextManager: profileToContextManager,
 		emotionManager:          emotionManager,
@@ -120,27 +112,15 @@ func (manager *ContextManager) GetEmotionFromContext(
 	)
 }
 
-// DeleteContext deletes context
-func (manager *ContextManager) DeleteContext(
+// DeleteContextOnly deletes context data only
+func (manager *ContextManager) DeleteContextOnly(
 	ctx context.Context,
 	contextKey string,
 ) error {
-	exists, err := manager.HasContext(
+	return manager.emotionManager.DeleteEmotion(
 		ctx,
-		"",
 		contextKey,
 	)
-	if err != nil {
-		return err
-	}
-	if !exists {
-		return nil
-	}
-	_, err = manager.client.Del(
-		ctx,
-		contextKey,
-	).Result()
-	return err
 }
 
 // DeleteContextFromProfile deletes the context from the context list of the profile
@@ -149,22 +129,11 @@ func (manager *ContextManager) DeleteContextFromProfile(
 	agentKey string,
 	contextKey string,
 ) error {
-	hasProfile, err := manager.HasProfile(
-		ctx,
-		agentKey,
-	)
-	if err != nil {
-		return err
-	}
-	if !hasProfile {
-		return nil
-	}
-	_, err = manager.client.SRem(
+	return manager.profileToContextManager.DeleteContextFromProfile(
 		ctx,
 		agentKey,
 		contextKey,
-	).Result()
-	return err
+	)
 }
 
 // HasProfile checks if certain profile exists in the redis database
@@ -202,19 +171,36 @@ func (manager *ContextManager) DeleteProfileData(
 		return err
 	}
 	for _, selectedContext := range contexts {
-		manager.DeleteContext(
+		manager.DeleteContextOnly(
 			ctx,
 			selectedContext,
 		)
 	}
-	_, err = manager.client.Del(
+	manager.profileToContextManager.DeleteProfile(
 		ctx,
 		agentKey,
-	).Result()
+	)
+	return nil
+}
+
+// DeleteContext deletes context
+func (manager *ContextManager) DeleteContext(
+	ctx context.Context,
+	agentKey string,
+	contextKey string,
+) error {
+	err := manager.DeleteContextOnly(
+		ctx,
+		contextKey,
+	)
 	if err != nil {
 		return err
 	}
-	return nil
+	return manager.DeleteContextFromProfile(
+		ctx,
+		agentKey,
+		contextKey,
+	)
 }
 
 // CleanSingleData cleans single data

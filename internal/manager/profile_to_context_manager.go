@@ -132,3 +132,25 @@ func (manager *ProfileToContextManager) DeleteContextFromProfile(
 	).Result()
 	return err
 }
+
+// DeleteProfile deletes a profile
+func (manager *ProfileToContextManager) DeleteProfile(
+	ctx context.Context,
+	agentKey string,
+) error {
+	contextExists, err := manager.ProfileExists(
+		ctx,
+		agentKey,
+	)
+	if err != nil {
+		return err
+	}
+	if !contextExists {
+		return nil
+	}
+	_, err = manager.client.Del(
+		ctx,
+		agentKey,
+	).Result()
+	return err
+}

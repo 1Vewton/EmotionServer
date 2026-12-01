@@ -124,7 +124,7 @@ func (manager *EmotionManager) DeleteEmotion(
 	if err != nil {
 		return err
 	}
-	if contextExists {
+	if !contextExists {
 		return nil
 	}
 	_, err = manager.client.Del(

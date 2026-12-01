@@ -110,8 +110,15 @@ func TestRouter(t *testing.T) {
 	).WithMinRetryBackoff(
 		3,
 	).ToClient()
-	manager.MainContextManager = manager.NewContextManager(
+	emotionManager := manager.NewEmotionManager(
 		redisclient,
+	)
+	profileToContextManager := manager.NewProfileToContextManager(
+		redisclient,
+	)
+	manager.MainContextManager = manager.NewContextManager(
+		profileToContextManager,
+		emotionManager,
 		manager.MainAgentProfileManager,
 	)
 	// TestCheckHealth tests the check health endpoint of the api
