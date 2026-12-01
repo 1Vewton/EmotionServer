@@ -60,8 +60,15 @@ func main() {
 	).WithMinRetryBackoff(
 		settings.Settings.GetRedisMinRetryBackOff(),
 	).ToClient()
-	manager.MainContextManager = manager.NewContextManager(
+	manager.MainEmotionManager = manager.NewEmotionManager(
 		database.RedisClient,
+	)
+	manager.MainProfileToContextManager = manager.NewProfileToContextManager(
+		database.RedisClient,
+	)
+	manager.MainContextManager = manager.NewContextManager(
+		manager.MainProfileToContextManager,
+		manager.MainEmotionManager,
 		manager.MainAgentProfileManager,
 	)
 	gin.DisableConsoleColor()
