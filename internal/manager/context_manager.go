@@ -189,7 +189,18 @@ func (manager *ContextManager) DeleteContext(
 	agentKey string,
 	contextKey string,
 ) error {
-	err := manager.DeleteContextOnly(
+	contextExists, err := manager.HasContext(
+		ctx,
+		agentKey,
+		contextKey,
+	)
+	if err != nil {
+		return err
+	}
+	if !contextExists {
+		return nil
+	}
+	err = manager.DeleteContextOnly(
 		ctx,
 		contextKey,
 	)
