@@ -45,7 +45,7 @@ func (manager *ProfileToContextManager) AddContext(
 	return err
 }
 
-// ContextExistsWithProfile checks whether a context exists in profile and the profile exists
+// ContextExistsWithAgentProfile checks whether a context exists in profile and the profile exists
 func (manager *ProfileToContextManager) ContextExistsWithAgentProfile(
 	ctx context.Context,
 	agentKey string,
