@@ -98,7 +98,10 @@ func (manager *ContextManager) HasContext(
 		agentKey,
 		contextKey,
 	)
-	return contextExists && contextExistsInProfile, err
+	if err != nil {
+		return false, err
+	}
+	return contextExists && contextExistsInProfile, nil
 }
 
 // GetEmotionFromContext gets the stored profile from context key
