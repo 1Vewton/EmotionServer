@@ -1,6 +1,6 @@
 package emotion
 
-// Emotion defines the type of emotion
+// Type defines the type of emotion
 type Type string
 
 const (

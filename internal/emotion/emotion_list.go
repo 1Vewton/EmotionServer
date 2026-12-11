@@ -45,14 +45,14 @@ func (pe *PredefinedEmotion) IsEmotionSuited(
 		pe.Novelty.InRange(emotion.Novelty)
 }
 
-// EmotionList defines a list of emotion
-type EmotionList struct {
+// List defines a list of emotion
+type List struct {
 	AvailableEmotions map[Type]*PredefinedEmotion
 }
 
 // NewEmotionList defines new emotion list
-func NewEmotionList() *EmotionList {
-	return &EmotionList{
+func NewEmotionList() *List {
+	return &List{
 		AvailableEmotions: map[Type]*PredefinedEmotion{},
 	}
 }
@@ -60,7 +60,7 @@ func NewEmotionList() *EmotionList {
 // NewEmotionListFromBinary gets new emotion list from binary data
 func NewEmotionListFromBinary(
 	data []byte,
-) (*EmotionList, error) {
+) (*List, error) {
 	result := NewEmotionList()
 	_, err := result.UnmarshalMsg(
 		data,
@@ -72,12 +72,12 @@ func NewEmotionListFromBinary(
 }
 
 // ToBinary converts the data to binary
-func (el *EmotionList) ToBinary() ([]byte, error) {
+func (el *List) ToBinary() ([]byte, error) {
 	return el.MarshalMsg(nil)
 }
 
 // DefineEmotion defines the emotion
-func (el *EmotionList) DefineEmotion(
+func (el *List) DefineEmotion(
 	emotionType Type,
 	pleasure *mathematics.Range,
 	arousal *mathematics.Range,
@@ -96,10 +96,10 @@ func (el *EmotionList) DefineEmotion(
 }
 
 // GetEmotionType gets the type of emotion in the range
-func (el *EmotionList) GetEmotionType(
+func (l *List) GetEmotionType(
 	emotion *Emotion,
 ) (Type, error) {
-	for emotionType, emotionData := range el.AvailableEmotions {
+	for emotionType, emotionData := range l.AvailableEmotions {
 		isEmotionSuited := emotionData.IsEmotionSuited(
 			emotion,
 		)

@@ -86,3 +86,8 @@ func TestPredefinedEmotion(t *testing.T) {
 		)
 	}
 }
+
+// TestEmotionList tests functions related to emotion list
+func TestEmotionList(t *testing.T) {
+	t.Parallel()
+}

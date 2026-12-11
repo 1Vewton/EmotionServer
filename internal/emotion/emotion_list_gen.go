@@ -8,7 +8,7 @@ import (
 )
 
 // DecodeMsg implements msgp.Decodable
-func (z *EmotionList) DecodeMsg(dc *msgp.Reader) (err error) {
+func (z *List) DecodeMsg(dc *msgp.Reader) (err error) {
 	var field []byte
 	_ = field
 	var zb0001 uint32
@@ -37,7 +37,7 @@ func (z *EmotionList) DecodeMsg(dc *msgp.Reader) (err error) {
 }
 
 // EncodeMsg implements msgp.Encodable
-func (z EmotionList) EncodeMsg(en *msgp.Writer) (err error) {
+func (z List) EncodeMsg(en *msgp.Writer) (err error) {
 	// map header, size 0
 	_ = z
 	err = en.Append(0x80)
@@ -48,7 +48,7 @@ func (z EmotionList) EncodeMsg(en *msgp.Writer) (err error) {
 }
 
 // MarshalMsg implements msgp.Marshaler
-func (z EmotionList) MarshalMsg(b []byte) (o []byte, err error) {
+func (z List) MarshalMsg(b []byte) (o []byte, err error) {
 	o = msgp.Require(b, z.Msgsize())
 	// map header, size 0
 	_ = z
@@ -57,7 +57,7 @@ func (z EmotionList) MarshalMsg(b []byte) (o []byte, err error) {
 }
 
 // UnmarshalMsg implements msgp.Unmarshaler
-func (z *EmotionList) UnmarshalMsg(bts []byte) (o []byte, err error) {
+func (z *List) UnmarshalMsg(bts []byte) (o []byte, err error) {
 	var field []byte
 	_ = field
 	var zb0001 uint32
@@ -87,7 +87,7 @@ func (z *EmotionList) UnmarshalMsg(bts []byte) (o []byte, err error) {
 }
 
 // Msgsize returns an upper bound estimate of the number of bytes occupied by the serialized message
-func (z EmotionList) Msgsize() (s int) {
+func (z List) Msgsize() (s int) {
 	s = 1
 	return
 }

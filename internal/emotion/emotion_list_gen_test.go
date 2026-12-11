@@ -9,8 +9,8 @@ import (
 	"github.com/tinylib/msgp/msgp"
 )
 
-func TestMarshalUnmarshalEmotionList(t *testing.T) {
-	v := EmotionList{}
+func TestMarshalUnmarshalList(t *testing.T) {
+	v := List{}
 	bts, err := v.MarshalMsg(nil)
 	if err != nil {
 		t.Fatal(err)
@@ -32,8 +32,8 @@ func TestMarshalUnmarshalEmotionList(t *testing.T) {
 	}
 }
 
-func BenchmarkMarshalMsgEmotionList(b *testing.B) {
-	v := EmotionList{}
+func BenchmarkMarshalMsgList(b *testing.B) {
+	v := List{}
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -41,8 +41,8 @@ func BenchmarkMarshalMsgEmotionList(b *testing.B) {
 	}
 }
 
-func BenchmarkAppendMsgEmotionList(b *testing.B) {
-	v := EmotionList{}
+func BenchmarkAppendMsgList(b *testing.B) {
+	v := List{}
 	bts := make([]byte, 0, v.Msgsize())
 	bts, _ = v.MarshalMsg(bts[0:0])
 	b.SetBytes(int64(len(bts)))
@@ -53,8 +53,8 @@ func BenchmarkAppendMsgEmotionList(b *testing.B) {
 	}
 }
 
-func BenchmarkUnmarshalEmotionList(b *testing.B) {
-	v := EmotionList{}
+func BenchmarkUnmarshalList(b *testing.B) {
+	v := List{}
 	bts, _ := v.MarshalMsg(nil)
 	b.ReportAllocs()
 	b.SetBytes(int64(len(bts)))
@@ -67,17 +67,17 @@ func BenchmarkUnmarshalEmotionList(b *testing.B) {
 	}
 }
 
-func TestEncodeDecodeEmotionList(t *testing.T) {
-	v := EmotionList{}
+func TestEncodeDecodeList(t *testing.T) {
+	v := List{}
 	var buf bytes.Buffer
 	msgp.Encode(&buf, &v)
 
 	m := v.Msgsize()
 	if buf.Len() > m {
-		t.Log("WARNING: TestEncodeDecodeEmotionList Msgsize() is inaccurate")
+		t.Log("WARNING: TestEncodeDecodeList Msgsize() is inaccurate")
 	}
 
-	vn := EmotionList{}
+	vn := List{}
 	err := msgp.Decode(&buf, &vn)
 	if err != nil {
 		t.Error(err)
@@ -91,8 +91,8 @@ func TestEncodeDecodeEmotionList(t *testing.T) {
 	}
 }
 
-func BenchmarkEncodeEmotionList(b *testing.B) {
-	v := EmotionList{}
+func BenchmarkEncodeList(b *testing.B) {
+	v := List{}
 	var buf bytes.Buffer
 	msgp.Encode(&buf, &v)
 	b.SetBytes(int64(buf.Len()))
@@ -105,8 +105,8 @@ func BenchmarkEncodeEmotionList(b *testing.B) {
 	en.Flush()
 }
 
-func BenchmarkDecodeEmotionList(b *testing.B) {
-	v := EmotionList{}
+func BenchmarkDecodeList(b *testing.B) {
+	v := List{}
 	var buf bytes.Buffer
 	msgp.Encode(&buf, &v)
 	b.SetBytes(int64(buf.Len()))
