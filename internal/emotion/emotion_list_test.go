@@ -90,4 +90,28 @@ func TestPredefinedEmotion(t *testing.T) {
 // TestEmotionList tests functions related to emotion list
 func TestEmotionList(t *testing.T) {
 	t.Parallel()
+	newEmotionList := NewEmotionList()
+	newEmotionList.DefineEmotion(
+		Type("test"),
+		mathematics.DefineRange(
+			0.0,
+			0.5,
+		),
+		mathematics.DefineRange(
+			0.0,
+			0.5,
+		),
+		mathematics.DefineRange(
+			0.0,
+			0.5,
+		),
+		mathematics.DefineRange(
+			0.0,
+			0.5,
+		),
+		mathematics.DefineRange(
+			0.0,
+			0.5,
+		),
+	)
 }

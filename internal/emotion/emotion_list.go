@@ -72,12 +72,12 @@ func NewEmotionListFromBinary(
 }
 
 // ToBinary converts the data to binary
-func (el *List) ToBinary() ([]byte, error) {
-	return el.MarshalMsg(nil)
+func (l *List) ToBinary() ([]byte, error) {
+	return l.MarshalMsg(nil)
 }
 
 // DefineEmotion defines the emotion
-func (el *List) DefineEmotion(
+func (l *List) DefineEmotion(
 	emotionType Type,
 	pleasure *mathematics.Range,
 	arousal *mathematics.Range,
@@ -92,7 +92,7 @@ func (el *List) DefineEmotion(
 		certainty,
 		novelty,
 	)
-	el.AvailableEmotions[emotionType] = newEmotion
+	l.AvailableEmotions[emotionType] = newEmotion
 }
 
 // GetEmotionType gets the type of emotion in the range
