@@ -54,6 +54,7 @@ type List struct {
 // NewEmotionList defines new emotion list
 func NewEmotionList() *List {
 	return &List{
+		lock:              &sync.RWMutex{},
 		AvailableEmotions: map[Type]*PredefinedEmotion{},
 	}
 }
