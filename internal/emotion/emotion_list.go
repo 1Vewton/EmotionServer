@@ -47,7 +47,7 @@ func (pe *PredefinedEmotion) IsEmotionSuited(
 
 // List defines a list of emotion
 type List struct {
-	lock              sync.RWMutex
+	lock              *sync.RWMutex
 	AvailableEmotions map[Type]*PredefinedEmotion
 }
 
