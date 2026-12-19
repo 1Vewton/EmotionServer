@@ -1,0 +1,96 @@
+package emotion
+
+import (
+	"github.com/1Vewton/EmotionServer/pkg/mathematics"
+)
+
+// VagueEmotionList defines the vague emotion list
+var VagueEmotionList *List = NewEmotionList().DefineEmotion(
+	Peaceful,
+	mathematics.DefineRange(
+		0.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		0.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+).DefineEmotion(
+	Taut,
+	mathematics.DefineRange(
+		-1.0,
+		0.0,
+	),
+	mathematics.DefineRange(
+		0.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+).DefineEmotion(
+	Indifferent,
+	mathematics.DefineRange(
+		-1.0,
+		0.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		0.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+).DefineEmotion(
+	Agitated,
+	mathematics.DefineRange(
+		0.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		0.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+	mathematics.DefineRange(
+		-1.0,
+		1.0,
+	),
+)

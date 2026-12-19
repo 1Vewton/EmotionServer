@@ -10,4 +10,12 @@ const (
 	Joy Type = "Joy"
 	// Trust defines the emotion trust
 	Trust Type = "Trust"
+	// Peaceful defines the peaceful emotion
+	Peaceful Type = "Peaceful"
+	// Taut define the taut emotion
+	Taut Type = "Taut"
+	// Indifferent defines the indifferent emotion
+	Indifferent Type = "Indifferent"
+	// Agitated defines the agitated emotion
+	Agitated Type = "Agitated"
 )

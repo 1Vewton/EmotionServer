@@ -1,7 +1,7 @@
 package emotion
 
 import (
-	"errors"
+	"sync"
 
 	"github.com/1Vewton/EmotionServer/pkg/mathematics"
 )
@@ -47,6 +47,7 @@ func (pe *PredefinedEmotion) IsEmotionSuited(
 
 // List defines a list of emotion
 type List struct {
+	lock              sync.RWMutex
 	AvailableEmotions map[Type]*PredefinedEmotion
 }
 
@@ -73,7 +74,10 @@ func NewEmotionListFromBinary(
 
 // ToBinary converts the data to binary
 func (l *List) ToBinary() ([]byte, error) {
-	return l.MarshalMsg(nil)
+	l.lock.RLock()
+	defer l.lock.RUnlock()
+	result, err := l.MarshalMsg(nil)
+	return result, err
 }
 
 // DefineEmotion defines the emotion
@@ -84,7 +88,9 @@ func (l *List) DefineEmotion(
 	domiance *mathematics.Range,
 	certainty *mathematics.Range,
 	novelty *mathematics.Range,
-) {
+) *List {
+	l.lock.Lock()
+	defer l.lock.Unlock()
 	newEmotion := DefineEmotion(
 		pleasure,
 		arousal,
@@ -93,21 +99,23 @@ func (l *List) DefineEmotion(
 		novelty,
 	)
 	l.AvailableEmotions[emotionType] = newEmotion
+	return l
 }
 
 // GetEmotionType gets the type of emotion in the range
 func (l *List) GetEmotionType(
 	emotion *Emotion,
-) (Type, error) {
+) *Type {
+	l.lock.RLock()
+	defer l.lock.RUnlock()
 	for emotionType, emotionData := range l.AvailableEmotions {
 		isEmotionSuited := emotionData.IsEmotionSuited(
 			emotion,
 		)
 		if isEmotionSuited {
-			return emotionType, nil
+			return &emotionType
 		}
 	}
-	return Unsupported, errors.New(
-		"the emotion is not supported",
-	)
+	result := Unsupported
+	return &result
 }
